@@ -51,8 +51,9 @@ p{margin:0;font-size:19px;line-height:1.66;color:#4a3b2b}
 
 <div class="btns">
 <a id="primary" class="btn primary" href="/witten.ics">In meinen Kalender eintragen</a>
-<a id="secondary" class="btn secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Singkreis+in+Witten&amp;dates=20270130T170000%2F20270130T190000&amp;ctz=Europe%2FBerlin&amp;location=Franzenstr.+18%2C+58452+Witten&amp;details=Zwei+Stunden+gemeinsames+Singen+bei+Shari.+Wer+mag%2C+bleibt+danach+noch+etwa+eine+Stunde+zum+Zusammensein.+https%3A%2F%2Fagapicchants.com%2Fwitten%2F" target="_blank" rel="noopener">Google Kalender</a>
-<div id="hint" class="small">iPhone und Outlook: erster Knopf. Android: Google Kalender.</div>
+<a id="google" class="btn secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Singkreis+in+Witten&amp;dates=20270130T170000%2F20270130T190000&amp;ctz=Europe%2FBerlin&amp;location=Franzenstr.+18%2C+58452+Witten&amp;details=Zwei+Stunden+gemeinsames+Singen+bei+Shari.+Wer+mag%2C+bleibt+danach+noch+etwa+eine+Stunde+zum+Zusammensein.+https%3A%2F%2Fagapicchants.com%2Fwitten%2F" target="_blank" rel="noopener">Google Kalender</a>
+<div id="hint" class="small">Andere Kalender (Outlook, Thunderbird …): <a href="/witten.ics" download>Kalenderdatei herunterladen</a></div>
+</div>
 </div>
 
 <p>Wir singen zwei Stunden zusammen: einfache Chants, die man nach ein paar Runden mitsingen kann. Du musst nicht singen können und nichts vorbereiten. Wer mag, bleibt danach noch etwa eine Stunde zum Zusammensein.</p>
@@ -63,23 +64,21 @@ p{margin:0;font-size:19px;line-height:1.66;color:#4a3b2b}
 <script>
 (function(){
   var ua=navigator.userAgent||'';
-  var p=document.getElementById('primary'), s=document.getElementById('secondary'), h=document.getElementById('hint');
+  var p=document.getElementById('primary'), g=document.getElementById('google');
   var isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
-  if(/Android/i.test(ua)){
-    var gHref=s.getAttribute('href');
-    p.setAttribute('href',gHref); p.setAttribute('target','_blank'); p.setAttribute('rel','noopener');
-    s.setAttribute('href','/witten.ics'); s.removeAttribute('target');
-    s.textContent='Als Kalenderdatei herunterladen';
-    h.textContent='';
-  } else if(isIOS){
-    // Only real Safari opens a .ics link straight into Apple Calendar.
-    // Chrome, the Google app, Firefox, Edge and other in-app browsers download it instead,
-    // so they get the webcal link, which iOS always hands to the Calendar app.
-    var notSafari=/CriOS|FxiOS|EdgiOS|GSA\/|OPiOS|DuckDuckGo|Instagram|FBAN|FBAV|Telegram/i.test(ua);
-    if(notSafari){ p.setAttribute('href','webcal://agapicchants.com/witten.ics'); }
-    h.textContent='Klappt es nicht? Öffne diese Seite in Safari oder nimm den Google Kalender.';
-  } else {
-    h.textContent='';
+  var isMac=/Macintosh/i.test(ua)&&!isIOS;
+  if(isIOS||isMac){
+    // webcal: is handed to Apple Calendar by every iOS browser, including in-app browsers
+    // (Telegram, Instagram, Chrome), which would otherwise download a .ics file.
+    p.setAttribute('href','webcal://agapicchants.com/witten.ics');
+    p.textContent='In den iPhone-Kalender eintragen';
+    if(isMac) p.textContent='In den Apple-Kalender eintragen';
+  } else if(/Android/i.test(ua)){
+    // Android has Google Calendar almost everywhere; the .ics file stays as a fallback below.
+    p.setAttribute('href',g.getAttribute('href'));
+    p.setAttribute('target','_blank'); p.setAttribute('rel','noopener');
+    p.textContent='In den Google Kalender eintragen';
+    g.style.display='none';
   }
 })();
 </script>
