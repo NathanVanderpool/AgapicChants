@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singkreis in Witten · 30. Januar 2027 · Agapic Chants</title>
+<meta name="description" content="Samstag, 30. Januar 2027, 17:00 Uhr, bei Shari in Witten. Zwei Stunden gemeinsames Singen. Trag dir den Termin in deinen Kalender ein.">
+<meta property="og:title" content="Save the Date: Singkreis in Witten">
+<meta property="og:description" content="Samstag, 30. Januar 2027, 17:00 Uhr, bei Shari, Franzenstr. 18, 58452 Witten">
+<meta property="og:url" content="https://agapicchants.com/witten/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:#f6efe1;color:#2f2419;font-family:'EB Garamond',Georgia,serif}
+a{color:#cf6038;text-decoration:none}
+a:hover{color:#a8451f}
+.wrap{max-width:560px;margin:0 auto;padding:48px 24px 64px;display:flex;flex-direction:column;gap:28px}
+.kicker{font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:#cf6038}
+h1{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,9vw,56px);line-height:1.04;color:#2f2419}
+.facts{display:flex;flex-direction:column;gap:6px;font-size:21px;line-height:1.4;color:#3c2f21;padding:20px 22px;background:#fbf6ec;border:1px solid #e4d7c0;border-radius:2px}
+p{margin:0;font-size:19px;line-height:1.66;color:#4a3b2b}
+.btns{display:flex;flex-direction:column;gap:12px}
+.btn{display:block;text-align:center;padding:16px 20px;font-size:19px;border-radius:2px;border:1px solid #cf6038}
+.btn.primary{background:#cf6038;color:#fbf6ec}
+.btn.primary:hover{background:#a8451f;border-color:#a8451f;color:#fbf6ec}
+.btn.secondary{background:transparent;color:#cf6038}
+.small{font-size:15px;color:#6f5f4a;text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="kicker">Save the Date</div>
+<h1>Singkreis in Witten</h1>
+</div>
+
+<div class="facts">
+<div><strong style="font-weight:500">Samstag, 30. Januar 2027</strong></div>
+<div>17:00 Uhr</div>
+<div>bei Shari, Franzenstr. 18, 58452 Witten</div>
+</div>
+
+<div class="btns">
+<a id="primary" class="btn primary" href="/witten.ics">In meinen Kalender eintragen</a>
+<a id="secondary" class="btn secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Singkreis+in+Witten&amp;dates=20270130T170000%2F20270130T190000&amp;ctz=Europe%2FBerlin&amp;location=Franzenstr.+18%2C+58452+Witten&amp;details=Zwei+Stunden+gemeinsames+Singen+bei+Shari.+Wer+mag%2C+bleibt+danach+noch+etwa+eine+Stunde+zum+Zusammensein.+https%3A%2F%2Fagapicchants.com%2Fwitten%2F" target="_blank" rel="noopener">Google Kalender</a>
+<div id="hint" class="small">iPhone und Outlook: erster Knopf. Android: Google Kalender.</div>
+</div>
+
+<p>Wir singen zwei Stunden zusammen: einfache Chants, die man nach ein paar Runden mitsingen kann. Du musst nicht singen können und nichts vorbereiten. Wer mag, bleibt danach noch etwa eine Stunde zum Zusammensein.</p>
+<p>Bring gern Freundinnen und Freunde mit. Lass uns gemeinsam Musik machen und unsere Herzen weit aufmachen.</p>
+
+<div class="small"><a href="/">Mehr über Agapic Chants →</a></div>
+</main>
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  if(/Android/i.test(ua)){
+    var p=document.getElementById('primary'), s=document.getElementById('secondary');
+    var gHref=s.getAttribute('href');
+    p.setAttribute('href',gHref); p.setAttribute('target','_blank'); p.setAttribute('rel','noopener');
+    s.setAttribute('href','/witten.ics'); s.removeAttribute('target');
+    s.textContent='Als Kalenderdatei herunterladen';
+    document.getElementById('hint').textContent='';
+  } else if(/iPhone|iPad|iPod|Macintosh/i.test(ua)){
+    document.getElementById('hint').textContent='';
+  }
+})();
+</script>
+</body>
+</html>
