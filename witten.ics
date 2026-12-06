@@ -23,11 +23,11 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:singkreis-witten-20270130@agapicchants.com
-DTSTAMP:20261206T213100Z
+DTSTAMP:20261206T213300Z
 DTSTART;TZID=Europe/Berlin:20270130T170000
 DTEND;TZID=Europe/Berlin:20270130T190000
 SUMMARY:Singkreis in Witten
-LOCATION:bei Shari\, Franzenstr. 18\, 58452 Witten
+LOCATION:Kulturraum\, Franzenstr. 18\, 58452 Witten
 DESCRIPTION:Zwei Stunden gemeinsames Singen mit Nathan Vanderpool. Wer mag\, bleibt danach noch zum Zusammensein. https://agapicchants.com
 URL:https://agapicchants.com
 END:VEVENT
