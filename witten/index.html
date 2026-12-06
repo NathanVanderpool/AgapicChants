@@ -9,9 +9,9 @@
 <meta property="og:description" content="Samstag, 30. Januar 2027, 17:00 Uhr, im Kulturraum, Franzenstr. 18, 58452 Witten">
 <meta property="og:url" content="https://agapicchants.com/witten/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://agapicchants.com/images/singkreis-witten-2027.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="960">
+<meta property="og:image" content="https://agapicchants.com/images/singkreis-witten-2027-warm.jpg">
+<meta property="og:image:width" content="1448">
+<meta property="og:image:height" content="1086">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +32,14 @@ p{margin:0;font-size:19px;line-height:1.66;color:#4a3b2b}
 .btn.primary:hover{background:#a8451f;border-color:#a8451f;color:#fbf6ec}
 .btn.secondary{background:transparent;color:#cf6038}
 .small{font-size:15px;color:#6f5f4a;text-align:center}
+button.play:hover{filter:brightness(1.07)}
+button.play:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(47,36,25,.4)!important}
+input.scrub{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;margin:0}
+input.scrub:focus{outline:none}
+input.scrub::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(#e3d5bc,#f3ead9);border:1px solid #d3c2a4;box-shadow:inset 0 1px 3px rgba(47,36,25,.3)}
+input.scrub::-moz-range-track{height:7px;border-radius:99px;background:linear-gradient(#e3d5bc,#f3ead9);border:1px solid #d3c2a4;box-shadow:inset 0 1px 3px rgba(47,36,25,.3)}
+input.scrub::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-5px;border-radius:50%;background:linear-gradient(#e07f55,#cf6038 55%,#ab4a26);border:1px solid #a8451f;box-shadow:0 2px 4px rgba(47,36,25,.32),inset 0 1px 1px rgba(255,255,255,.5)}
+input.scrub::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:linear-gradient(#e07f55,#cf6038 55%,#ab4a26);border:1px solid #a8451f;box-shadow:0 2px 4px rgba(47,36,25,.32),inset 0 1px 1px rgba(255,255,255,.5)}
 </style>
 </head>
 <body>
@@ -41,7 +49,7 @@ p{margin:0;font-size:19px;line-height:1.66;color:#4a3b2b}
 <h1>Singkreis in Witten</h1>
 </div>
 
-<img src="/images/singkreis-witten-2027.jpg" alt="Menschen sitzen im Kreis um eine Kerze und singen zusammen" style="width:100%;height:auto;display:block;border-radius:2px">
+<img src="/images/singkreis-witten-2027-warm.jpg" alt="Viele Menschen sitzen in einem warm beleuchteten Wohnzimmer im Kreis und singen zusammen" style="width:100%;height:auto;display:block;border-radius:2px">
 
 <div class="facts">
 <div><strong style="font-weight:500">Samstag, 30. Januar 2027</strong></div>
@@ -53,6 +61,25 @@ p{margin:0;font-size:19px;line-height:1.66;color:#4a3b2b}
 <a id="primary" class="btn primary" href="/witten.ics">In meinen Kalender eintragen</a>
 <a id="google" class="btn secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Singkreis+in+Witten&amp;dates=20270130T170000%2F20270130T190000&amp;ctz=Europe%2FBerlin&amp;location=Kulturraum%2C+Franzenstr.+18%2C+58452+Witten&amp;details=Zwei+Stunden+gemeinsames+Singen+im+Kulturraum.+Wer+mag%2C+bleibt+danach+noch+zum+Zusammensein.+https%3A%2F%2Fagapicchants.com%2Fwitten%2F" target="_blank" rel="noopener">Google Kalender</a>
 <div id="hint" class="small">Andere Kalender (Outlook, Thunderbird …): <a href="/witten.ics" download>Kalenderdatei herunterladen</a></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="kicker" style="letter-spacing:.2em">Hör mal rein</div>
+<div style="display:flex;align-items:flex-start;gap:12px;padding:16px;background:#fbf6ec;border:1px solid #e4d7c0;border-radius:2px">
+<img src="/images/art-sanctuary.jpg" alt="" style="width:64px;height:64px;flex:none;object-fit:cover;border-radius:2px;box-shadow:0 2px 5px rgba(47,36,25,.22)">
+<button onclick="togglePlay()" aria-label="Abspielen oder pausieren" style="width:58px;height:58px;flex:none;border-radius:50%;border:1px solid #a8451f;background:linear-gradient(#e07f55,#cf6038 55%,#ab4a26);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 6px rgba(47,36,25,.32),inset 0 1px 1px rgba(255,255,255,.45);transition:filter .15s ease" class="play"><span id="icoPlay" style="width:0;height:0;border-left:16px solid #fbf6ec;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px"></span><span id="icoPause" style="display:none;gap:5px"><span style="display:block;width:5px;height:18px;background:#fbf6ec;border-radius:1px"></span><span style="display:block;width:5px;height:18px;background:#fbf6ec;border-radius:1px"></span></span></button>
+<div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 auto">
+<div style="font-size:19px;color:#3c2f21">Hör dir <strong style="font-weight:600">Sanctuary</strong> an</div>
+<div style="font-size:17px;color:#5c4b38;font-style:italic">mit Anne und Jake</div>
+<div style="font-size:15px;color:#6f5f4a;line-height:1.4">Einer der Chants, mit denen ein Abend beginnt.</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:2px">
+<span id="tCur" style="font-size:13px;color:#6f5f4a;font-variant-numeric:tabular-nums;min-width:32px">0:00</span>
+<input id="scrub" class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position im Lied" oninput="seekChant(this.value)" style="flex:1 1 60px;min-width:40px">
+<span id="tDur" style="font-size:13px;color:#6f5f4a;font-variant-numeric:tabular-nums;min-width:32px">0:00</span>
+</div>
+</div>
+<audio id="chant" src="/audio/Agapic_Chants_-_Sanctuary.mp3" preload="none" onended="onChantEnded()" onerror="onChantEnded()"></audio>
 </div>
 </div>
 
@@ -79,6 +106,37 @@ p{margin:0;font-size:19px;line-height:1.66;color:#4a3b2b}
     p.setAttribute('target','_blank'); p.setAttribute('rel','noopener');
     p.textContent='In den Google Kalender eintragen';
     g.style.display='none';
+  }
+})();
+</script>
+<script>
+(function(){
+  var audio = document.getElementById('chant');
+  var icoPlay = document.getElementById('icoPlay');
+  var icoPause = document.getElementById('icoPause');
+  var scrub = document.getElementById('scrub');
+  var tCur = document.getElementById('tCur');
+  var tDur = document.getElementById('tDur');
+  function icons(playing){
+    if(icoPlay) icoPlay.style.display = playing ? 'none' : 'block';
+    if(icoPause) icoPause.style.display = playing ? 'flex' : 'none';
+  }
+  function fmt(t){ if(!isFinite(t)||t<0) t=0; var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; }
+  function reset(){ icons(false); }
+  window.togglePlay = function(){
+    if(!audio) return;
+    if(audio.paused){
+      Promise.resolve(audio.play()).then(function(){ icons(true); }).catch(reset);
+    } else { audio.pause(); reset(); }
+  };
+  window.onChantEnded = function(){ reset(); if(scrub) scrub.value = 0; if(tCur) tCur.textContent = '0:00'; };
+  window.seekChant = function(v){ if(audio && audio.duration){ audio.currentTime = (v/1000)*audio.duration; if(tCur) tCur.textContent = fmt(audio.currentTime); } };
+  if(audio){
+    audio.addEventListener('timeupdate', function(){
+      if(tCur) tCur.textContent = fmt(audio.currentTime);
+      if(scrub && audio.duration) scrub.value = Math.round((audio.currentTime/audio.duration)*1000);
+    });
+    audio.addEventListener('loadedmetadata', function(){ if(tDur) tDur.textContent = fmt(audio.duration); });
   }
 })();
 </script>
