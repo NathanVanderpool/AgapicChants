@@ -1,0 +1,53 @@
+
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  var p=document.getElementById('primary'), g=document.getElementById('google');
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+  var isMac=/Macintosh/i.test(ua)&&!isIOS;
+  if(isIOS||isMac){
+    // webcal: is handed to Apple Calendar by every iOS browser, including in-app browsers
+    // (Telegram, Instagram, Chrome), which would otherwise download a .ics file.
+    p.setAttribute('href','webcal://agapicchants.com/{{slug}}.ics');
+    p.textContent='In den iPhone-Kalender eintragen';
+    if(isMac) p.textContent='In den Apple-Kalender eintragen';
+  } else if(/Android/i.test(ua)){
+    // Android has Google Calendar almost everywhere; the .ics file stays as a fallback below.
+    p.setAttribute('href',g.getAttribute('href'));
+    p.setAttribute('target','_blank'); p.setAttribute('rel','noopener');
+    p.textContent='In den Google Kalender eintragen';
+    g.style.display='none';
+  }
+})();
+</script>
+<script>
+(function(){
+  var audio = document.getElementById('chant');
+  var icoPlay = document.getElementById('icoPlay');
+  var icoPause = document.getElementById('icoPause');
+  var scrub = document.getElementById('scrub');
+  var tCur = document.getElementById('tCur');
+  var tDur = document.getElementById('tDur');
+  function icons(playing){
+    if(icoPlay) icoPlay.style.display = playing ? 'none' : 'block';
+    if(icoPause) icoPause.style.display = playing ? 'flex' : 'none';
+  }
+  function fmt(t){ if(!isFinite(t)||t<0) t=0; var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; }
+  function reset(){ icons(false); }
+  window.togglePlay = function(){
+    if(!audio) return;
+    if(audio.paused){
+      Promise.resolve(audio.play()).then(function(){ icons(true); }).catch(reset);
+    } else { audio.pause(); reset(); }
+  };
+  window.onChantEnded = function(){ reset(); if(scrub) scrub.value = 0; if(tCur) tCur.textContent = '0:00'; };
+  window.seekChant = function(v){ if(audio && audio.duration){ audio.currentTime = (v/1000)*audio.duration; if(tCur) tCur.textContent = fmt(audio.currentTime); } };
+  if(audio){
+    audio.addEventListener('timeupdate', function(){
+      if(tCur) tCur.textContent = fmt(audio.currentTime);
+      if(scrub && audio.duration) scrub.value = Math.round((audio.currentTime/audio.duration)*1000);
+    });
+    audio.addEventListener('loadedmetadata', function(){ if(tDur) tDur.textContent = fmt(audio.duration); });
+  }
+})();
+</script>

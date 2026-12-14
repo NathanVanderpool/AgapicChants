@@ -1,0 +1,18 @@
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="kicker" style="letter-spacing:.2em">Hör mal rein</div>
+<div style="display:flex;align-items:flex-start;gap:12px;padding:16px;background:#fbf6ec;border:1px solid #e4d7c0;border-radius:2px">
+<img src="/images/art-sanctuary.jpg" alt="" style="width:64px;height:64px;flex:none;object-fit:cover;border-radius:2px;box-shadow:0 2px 5px rgba(47,36,25,.22)">
+<button onclick="togglePlay()" aria-label="Abspielen oder pausieren" style="width:58px;height:58px;flex:none;border-radius:50%;border:1px solid #a8451f;background:linear-gradient(#e07f55,#cf6038 55%,#ab4a26);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 6px rgba(47,36,25,.32),inset 0 1px 1px rgba(255,255,255,.45);transition:filter .15s ease" class="play"><span id="icoPlay" style="width:0;height:0;border-left:16px solid #fbf6ec;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px"></span><span id="icoPause" style="display:none;gap:5px"><span style="display:block;width:5px;height:18px;background:#fbf6ec;border-radius:1px"></span><span style="display:block;width:5px;height:18px;background:#fbf6ec;border-radius:1px"></span></span></button>
+<div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 auto">
+<div style="font-size:19px;color:#3c2f21">Hör dir <strong style="font-weight:600">Sanctuary</strong> an</div>
+<div style="font-size:17px;color:#5c4b38;font-style:italic">mit Anne und Jake</div>
+<div style="font-size:15px;color:#6f5f4a;line-height:1.4">Einer der Chants, mit denen ein Abend beginnt.</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:2px">
+<span id="tCur" style="font-size:13px;color:#6f5f4a;font-variant-numeric:tabular-nums;min-width:32px">0:00</span>
+<input id="scrub" class="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position im Lied" oninput="seekChant(this.value)" style="flex:1 1 60px;min-width:40px">
+<span id="tDur" style="font-size:13px;color:#6f5f4a;font-variant-numeric:tabular-nums;min-width:32px">0:00</span>
+</div>
+</div>
+<audio id="chant" src="/audio/Agapic_Chants_-_Sanctuary.mp3" preload="none" onended="onChantEnded()" onerror="onChantEnded()"></audio>
+</div>
+</div>

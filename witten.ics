@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//Agapic Chants//Singkreis//DE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Singkreis Witten
+X-WR-CALNAME:Singkreis in Witten
 BEGIN:VTIMEZONE
 TZID:Europe/Berlin
 BEGIN:STANDARD
@@ -23,12 +23,13 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:singkreis-witten-20270130@agapicchants.com
-DTSTAMP:20261206T213300Z
+DTSTAMP:20261214T174431Z
 DTSTART;TZID=Europe/Berlin:20270130T170000
 DTEND;TZID=Europe/Berlin:20270130T190000
-SUMMARY:Singkreis in Witten
+SUMMARY:Singkreis in Witten (Agapic Chants)
 LOCATION:Kulturraum\, Franzenstr. 18\, 58452 Witten
-DESCRIPTION:Zwei Stunden gemeinsames Singen mit Nathan Vanderpool. Wer mag\, bleibt danach noch zum Zusammensein. https://agapicchants.com
-URL:https://agapicchants.com
+DESCRIPTION:Gemeinsam singen mit Agapic Chants. 17:00 Uhr. Infos und Anmeld
+ ung: https://agapicchants.com/witten/
+URL:https://agapicchants.com/witten/
 END:VEVENT
 END:VCALENDAR

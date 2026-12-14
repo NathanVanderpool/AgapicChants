@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//Agapic Chants//Singkreis//DE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Singkreis Klangraum
+X-WR-CALNAME:Singkreis im Klangraum
 BEGIN:VTIMEZONE
 TZID:Europe/Berlin
 BEGIN:STANDARD
@@ -23,14 +23,13 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:singkreis-klangraum-20270224@agapicchants.com
-DTSTAMP:20261214T173500Z
+DTSTAMP:20261214T174431Z
 DTSTART;TZID=Europe/Berlin:20270224T190000
 DTEND;TZID=Europe/Berlin:20270224T213000
 SUMMARY:Singkreis im Klangraum (Agapic Chants)
 LOCATION:Klangraum\, Schillerstraße 7\, 75196 Remchingen-Singen
-DESCRIPTION:Gemeinsam singen mit Agapic Chants. Ankommen ab 18:30\, danach 
- Zeit für Gespräche. Anmeldung: monika.beck@klangraum.io. https://agapicc
- hants.com/klangraum/
+DESCRIPTION:Gemeinsam singen mit Agapic Chants. 19:00 Uhr · ankommen ab 18
+ :30. Infos und Anmeldung: https://agapicchants.com/klangraum/
 URL:https://agapicchants.com/klangraum/
 END:VEVENT
 END:VCALENDAR
