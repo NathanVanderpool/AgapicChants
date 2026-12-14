@@ -127,7 +127,10 @@ def build_page(ev, cfg):
         body.append('<p style="font-style:italic;color:#6f5f4a;text-align:center;margin:0">%s</p>' % esc(proof))
     for p in ev["intro"]:
         body.append("<p>%s</p>" % esc(p))
-    body.append('<img src="/images/singkreis-wohnzimmer.jpg" alt="Viele Menschen sitzen in einem warm beleuchteten Wohnzimmer im Kreis und singen zusammen" loading="lazy" style="width:100%;height:auto;display:block;border-radius:2px">')
+    quote = ev.get("quote", cfg.get("quote"))
+    if quote:
+        body.append('<blockquote style="margin:0;padding:4px 0 4px 18px;border-left:2px solid #cf6038;font-size:19px;line-height:1.66;color:#4a3b2b;font-style:italic">%s<div style="font-style:normal;font-size:16px;color:#6f5f4a;margin-top:8px">Nathan Vanderpool</div></blockquote>' % esc(quote))
+    body.append('<picture><source srcset="/images/singkreis-wohnzimmer.webp" type="image/webp"><img src="/images/singkreis-wohnzimmer.jpg" alt="Viele Menschen sitzen in einem warm beleuchteten Wohnzimmer im Kreis und singen zusammen" loading="lazy" width="1100" height="825" style="width:100%;height:auto;display:block;border-radius:2px"></picture>')
     way = ['<div><strong style="font-weight:500">So findest du hin</strong></div>']
     if ev.get("directions"):
         way.append("<div>%s</div>" % esc(ev["directions"]))
