@@ -1,7 +1,7 @@
 {
   "_note": "One entry per evening without tickets. Run `python3 tools/build_events.py` after editing; it writes <slug>/index.html and <slug>.ics. 'abend' must match a choice in the Airtable field Anmeldungen > Abend exactly.",
   "formUrl": "https://airtable.com/appIhsyHzVsNDtbJG/pag8cfufqvtnamSZM/form",
-  "socialProof": "Diesen Winter haben wir in sieben Städten zusammen gesungen, von Stockholm bis Waldkappel.",
+  "socialProof": "Diesen Winter haben wir in acht Städten zusammen gesungen, von Stockholm bis Freiburg.",
   "events": [
     {
       "slug": "witten",
