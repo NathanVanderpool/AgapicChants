@@ -5,8 +5,8 @@
   "sessionMinutes": 210,
   "clinicUrl": "https://wolfgarten-radiologie.de/",
   "sessionsFundedBefore": 0,
-  "givenOnTheNight": 188,
-  "_givenOnTheNight": "Euros given in cash/PayPal at evenings that had a ticket page: Witten 16.11. 83, Freiburg 3.12. 25, Freiburg 5.12. 80. Add new amounts here.",
+  "givenOnTheNight": 215,
+  "_givenOnTheNight": "Euros given in cash/PayPal at evenings that had a ticket page: Witten 16.11. 83, Freiburg 3.12. 25, Freiburg 5.12. 80, München 15.12. 27. Add new amounts here.",
   "events": [],
   "_note": "Evenings are added and edited on /live/admin.html. You only need to change this file for the settings above."
 }
