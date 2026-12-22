@@ -74,6 +74,30 @@
       ],
       "directions": "Der Freiraum liegt direkt gegenüber vom Bahnhof Hochdorf (bei Horb), in der ehemaligen Gaststätte.",
       "ogImage": "images/singkreis-wohnzimmer.jpg"
+    },
+    {
+      "slug": "freiburg",
+      "abend": "Freiburg 28.2.2027",
+      "title": "Singkreis in Freiburg",
+      "kicker": "Agapic Chants · Freiburg-Vauban",
+      "date": "2027-02-28",
+      "dateText": "Sonntag, 28. Februar 2027",
+      "start": "17:00",
+      "end": "19:00",
+      "timeText": "17:00 Uhr",
+      "venue": "Raum der Stille im Haus 037",
+      "address": "Alfred-Döblin-Platz 1",
+      "postcode": "79100",
+      "city": "Freiburg",
+      "money": "Richtwert 10–20 € · auch ohne Geld bist du willkommen",
+      "bring": "Schuhe bleiben vor der Tür",
+      "proof": "Diesen Herbst haben wir in Freiburg schon zweimal zusammen gesungen.",
+      "intro": [
+        "Wir singen zwei Stunden zusammen: einfache Chants, die man nach ein paar Runden mitsingen kann. Du musst nicht singen können und nichts vorbereiten. Wer mag, bleibt danach noch zum Zusammensein.",
+        "Bring gern Freundinnen und Freunde mit. Lass uns gemeinsam Musik machen und unsere Herzen weit aufmachen."
+      ],
+      "directions": "Straßenbahn Linie 3 Richtung Vauban bis Paula-Modersohn-Platz, oder Bus 11 bis Innsbrucker Straße. Der Raum der Stille ist im Haus 037 am Alfred-Döblin-Platz.",
+      "ogImage": "images/singkreis-freiburg-2027.jpg"
     }
   ],
   "quote": "„Musik und Gesang sind zentrale Praktiken, um mit mir selbst und den Menschen um mich herum in Kontakt zu treten. Agapic Chants ist mein Versuch, die Tiefe zu teilen, die damit einhergeht, und alle zu ermutigen, sich an die Freude am Singen zu erinnern.“"
