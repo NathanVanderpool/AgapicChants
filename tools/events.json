@@ -73,7 +73,8 @@
         "Der Platz im Gartenstudio ist begrenzt. Melde dich bitte an, damit wir wissen, wie viele kommen."
       ],
       "directions": "Die genaue Adresse bekommst du, sobald du dich angemeldet hast.",
-      "ogImage": "images/singkreis-karlsruhe-2027.jpg"
+      "ogImage": "images/singkreis-karlsruhe-2027.jpg",
+      "venueEn": "Nora’s garden studio"
     },
     {
       "slug": "waldachtal",
@@ -97,7 +98,8 @@
         "Bring gern Freundinnen und Freunde mit. Lass uns gemeinsam Musik machen und unsere Herzen weit aufmachen."
       ],
       "directions": "Der Freiraum liegt direkt gegenüber vom Bahnhof Hochdorf (bei Horb), in der ehemaligen Gaststätte.",
-      "ogImage": "images/singkreis-hochdorf-2027.jpg"
+      "ogImage": "images/singkreis-hochdorf-2027.jpg",
+      "venueEn": "Freiraum Hochdorf (a former pub)"
     },
     {
       "slug": "freiburg",
@@ -169,7 +171,8 @@
         "Wir singen im Wohnzimmer des Wohnprojekts. Der Platz ist begrenzt, melde dich bitte an, damit wir wissen, wie viele kommen."
       ],
       "directions": "Die genaue Adresse bekommst du, sobald du dich angemeldet hast. Wenn du ohne Auto kommst, schreib es bei der Anmeldung dazu, dann organisieren wir eine Abholung.",
-      "ogImage": "images/singkreis-hasendorf-2027.jpg"
+      "ogImage": "images/singkreis-hasendorf-2027.jpg",
+      "cityEn": "Sitzenberg-Reidling, near Vienna"
     }
   ],
   "quote": "„Musik und Gesang sind zentrale Praktiken, um mit mir selbst und den Menschen um mich herum in Kontakt zu treten. Agapic Chants ist mein Versuch, die Tiefe zu teilen, die damit einhergeht, und alle zu ermutigen, sich an die Freude am Singen zu erinnern.“",

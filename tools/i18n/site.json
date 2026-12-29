@@ -1,0 +1,105 @@
+{
+ "site": "https://agapicchants.com",
+ "pages": [
+  {
+   "src": "index.html",
+   "out": "de/index.html"
+  },
+  {
+   "src": "make-a-chant.html",
+   "out": "de/make-a-chant.html"
+  },
+  {
+   "src": "host-a-chant.html",
+   "out": "de/host-a-chant.html"
+  },
+  {
+   "src": "retreats.html",
+   "out": "de/retreats.html"
+  },
+  {
+   "src": "heart-choices.html",
+   "out": "herzensentscheidung.html"
+  },
+  {
+   "src": "impressum.html",
+   "out": "en/impressum.html",
+   "from": "de",
+   "to": "en"
+  },
+  {
+   "src": "datenschutz.html",
+   "out": "en/datenschutz.html",
+   "from": "de",
+   "to": "en"
+  }
+ ],
+ "links": {
+  "de": [
+   [
+    "/tour/",
+    "/termine/"
+   ],
+   [
+    "heart-choices.html",
+    "/herzensentscheidung.html"
+   ],
+   [
+    "https://chantbook.org",
+    "https://chantbook.org/de/"
+   ],
+   [
+    "/en/impressum.html",
+    "/impressum.html"
+   ],
+   [
+    "/en/datenschutz.html",
+    "/datenschutz.html"
+   ],
+   [
+    "index.html",
+    "/de/"
+   ],
+   [
+    "make-a-chant.html",
+    "/de/make-a-chant.html"
+   ],
+   [
+    "host-a-chant.html",
+    "/de/host-a-chant.html"
+   ],
+   [
+    "retreats.html",
+    "/de/retreats.html"
+   ]
+  ],
+  "en": [
+   [
+    "/impressum.html",
+    "/en/impressum.html"
+   ],
+   [
+    "/datenschutz.html",
+    "/en/datenschutz.html"
+   ],
+   [
+    "/termine/",
+    "/tour/"
+   ],
+   [
+    "https://chantbook.org/de/",
+    "https://chantbook.org"
+   ],
+   [
+    "/de/",
+    "/"
+   ]
+  ]
+ },
+ "paths": [
+  [
+   "((?:src|href)=\"|url\\(['\"]?)(images|audio|fonts|video)/",
+   "\\1/\\2/"
+  ]
+ ]
+}

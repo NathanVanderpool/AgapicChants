@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!--HREFLANG-->
+<link rel="alternate" hreflang="en" href="https://agapicchants.com/">
+<link rel="alternate" hreflang="de" href="https://agapicchants.com/de/">
+<!--/HREFLANG-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agapic Chants</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +34,7 @@ a.banner:hover{background:#231f1b!important;color:#efe6d6!important}
 </head>
 <body>
 <div style="min-height:100vh;position:relative">
+<div style="position:absolute;top:22px;right:40px"><!--LANG--><nav aria-label="Language" style="font-size:16px;letter-spacing:.04em;color:#6f5f4a;display:inline-flex;gap:8px;align-items:center;"><a href="/de/" hreflang="de" lang="de">Deutsch</a><span aria-hidden="true">·</span><span aria-current="page" style="color:#2f2419;font-weight:500;">English</span></nav><!--/LANG--></div>
 
 <header style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 40px 0;max-width:1180px;margin:0 auto;text-align:center">
 <img src="images/AgapicChantsLogo.jpg" alt="" style="width:76px;height:76px;border-radius:50%;object-fit:cover;mix-blend-mode:multiply">
@@ -42,7 +47,7 @@ a.banner:hover{background:#231f1b!important;color:#efe6d6!important}
 <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,4.4vw,60px);line-height:1.12;letter-spacing:-.01em;color:#2f2419;text-wrap:pretty">Come sing with us.</h1>
 <!-- NEXT-EVENING -->
 <p style="margin:-14px 0 0;font-size:18px;line-height:1.5;color:#6f5f4a"><span id="nextEvening"></span><a href="/tour/">Spring tour dates →</a></p>
-<script>(function(){var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date()),n=[["2027-01-30", "Witten, Sat Jan 30"], ["2027-02-24", "Remchingen-Singen, Wed Feb 24"], ["2027-02-25", "Karlsruhe-Durlach, Thu Feb 25"], ["2027-02-26", "Eutingen im Gäu, Fri Feb 26"], ["2027-02-27", "Tübingen, Sat Feb 27"], ["2027-02-28", "Freiburg, Sun Feb 28"], ["2027-03-06", "Merzhausen, near Freiburg, Sat Mar 6"], ["2027-03-07", "Munich-Obermenzing, Sun Mar 7"], ["2027-03-09", "Hohenbrunn, near Munich, Tue Mar 9"], ["2027-03-12", "Sitzenberg-Reidling, bei Wien, Fri Mar 12"]].filter(function(e){return e[0]>=t})[0];if(n)document.getElementById('nextEvening').textContent='Next evening: '+n[1]+'. ';})();</script>
+<script>(function(){var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date()),n=[["2027-01-30", "Next evening: Witten, Sat Jan 30. ", "Nächster Singkreis: Witten, Sa, 30. Jan. · "], ["2027-02-24", "Next evening: Remchingen-Singen, Wed Feb 24. ", "Nächster Singkreis: Remchingen-Singen, Mi, 24. Feb. · "], ["2027-02-25", "Next evening: Karlsruhe-Durlach, Thu Feb 25. ", "Nächster Singkreis: Karlsruhe-Durlach, Do, 25. Feb. · "], ["2027-02-26", "Next evening: Eutingen im Gäu, Fri Feb 26. ", "Nächster Singkreis: Eutingen im Gäu, Fr, 26. Feb. · "], ["2027-02-27", "Next evening: Tübingen, Sat Feb 27. ", "Nächster Singkreis: Tübingen, Sa, 27. Feb. · "], ["2027-02-28", "Next evening: Freiburg, Sun Feb 28. ", "Nächster Singkreis: Freiburg, So, 28. Feb. · "], ["2027-03-06", "Next evening: Merzhausen, near Freiburg, Sat Mar 6. ", "Nächster Singkreis: Merzhausen bei Freiburg, Sa, 6. März · "], ["2027-03-07", "Next evening: Munich-Obermenzing, Sun Mar 7. ", "Nächster Singkreis: München-Obermenzing, So, 7. März · "], ["2027-03-09", "Next evening: Hohenbrunn, near Munich, Tue Mar 9. ", "Nächster Singkreis: Hohenbrunn bei München, Di, 9. März · "], ["2027-03-12", "Next evening: Sitzenberg-Reidling, near Vienna, Fri Mar 12. ", "Nächster Singkreis: Sitzenberg-Reidling, bei Wien, Fr, 12. März · "]].filter(function(e){return e[0]>=t})[0];if(n)document.getElementById('nextEvening').textContent=n[document.documentElement.lang==='de'?2:1];})();</script>
 <!-- /NEXT-EVENING -->
 
 <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px;padding:18px 22px;background:#fbf6ec;border:1px solid #e4d7c0;border-radius:2px">
@@ -149,6 +154,8 @@ No escape from the tree of life</div>
 <a href="https://t.me/AgapicChants">Telegram</a>
 <a href="https://wa.me/4917654622093">WhatsApp</a>
 <a href="mailto:nathanvanderpoolphd@gmail.com">nathanvanderpoolphd@gmail.com</a>
+<a href="/en/impressum.html">Legal notice</a>
+<a href="/en/datenschutz.html">Privacy</a>
 </div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7d6a51">Elsewhere</div>

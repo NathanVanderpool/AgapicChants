@@ -11,6 +11,8 @@ Evenings disappear from those lists by themselves the day after they happen.
 import html
 import json
 import os
+import subprocess
+import sys
 import urllib.parse
 from datetime import datetime, timezone
 
@@ -112,7 +114,7 @@ def build_page(ev, cfg):
         + part("head.html") + "</head>\n<body>\n"
     )
 
-    body = ['<main class="wrap">']
+    body = ['<main class="wrap">', '<div style="margin:-20px 0 -12px;text-align:right"><!--LANG--><!--/LANG--></div>']
     body.append('<div style="display:flex;flex-direction:column;gap:12px">\n<div class="kicker">%s</div>\n<h1>%s</h1>\n</div>'
                 % (esc(ev["kicker"]), esc(ev["title"])))
     facts = ['<div><strong style="font-weight:500">%s</strong></div>' % esc(ev["dateText"]),
@@ -147,8 +149,8 @@ def build_page(ev, cfg):
     body.append('<div class="facts" style="font-size:18px">\n%s\n</div>' % "\n".join(way))
     body.append('<div class="small" style="display:flex;flex-direction:column;gap:6px">\n'
                 '<a href="/termine/">Alle Termine der Tour →</a>\n'
-                '<a href="https://chantbook.org" target="_blank" rel="noopener">Mehr Chants im Chantbook →</a>\n'
-                '<a href="/">Mehr über Agapic Chants →</a>\n</div>')
+                '<a href="https://chantbook.org/de/" target="_blank" rel="noopener">Mehr Chants im Chantbook →</a>\n'
+                '<a href="/de/">Mehr über Agapic Chants →</a>\n</div>')
     body.append("</main>")
 
     scripts = part("scripts.html").replace("{{slug}}", slug)
@@ -165,7 +167,7 @@ TOUR = {
         "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         "private": "address after you sign up", "more": "Details and sign-up",
-        "note": "The sign-up pages are in German. If you need a hand, <a href=\"https://wa.me/4917654622093\">write to me on WhatsApp</a>.",
+        "note": "The sign-up form is in German. If you need a hand, <a href=\"https://wa.me/4917654622093\">write to me on WhatsApp</a>.",
         "empty": "There are no evenings on the calendar right now.",
         "soon": "Details to follow",
         "next": "More evenings in March are still being planned. I'll add them here as soon as they're set.",
@@ -184,7 +186,7 @@ TOUR = {
         "soon": "Details folgen",
         "next": "Weitere Abende im März sind noch in Planung. Sie kommen hier dazu, sobald sie feststehen.",
         "close": "Nichts in deiner Nähe?",
-        "links": [("/host-a-chant.html", "Einen Abend ausrichten"), ("https://airtable.com/appIhsyHzVsNDtbJG/pagSePJRCTdVUx2Lr/form", "Neue Termine per E-Mail bekommen"), ("https://chantbook.org", "Die Chants im Chantbook lernen"), ("/", "Mehr über Agapic Chants")],
+        "links": [("/de/host-a-chant.html", "Einen Singkreis ausrichten"), ("https://airtable.com/appIhsyHzVsNDtbJG/pagSePJRCTdVUx2Lr/form", "Neue Termine per E-Mail bekommen"), ("https://chantbook.org/de/", "Die Chants im Chantbook lernen"), ("/de/", "Mehr über Agapic Chants")],
     },
 }
 
@@ -239,13 +241,14 @@ def build_tour(cfg, lang):
                 % (ev["date"], d.day, t["days"][d.weekday()], t["months"][d.month - 1],
                    esc(ev["cityEn"] if en else ev["city"]), esc(ev["textEn"] if en else ev["text"]), t["soon"]))
             continue
-        venue = ev["venue"] + ("" if ev.get("address") else ", " + t["private"])
+        en = lang == "en"
+        venue = (ev.get("venueEn", ev["venue"]) if en else ev["venue"]) + ("" if ev.get("address") else ", " + t["private"])
         rows.append(
-            '<li data-date="%s"><a href="/%s/"><span class="day"><b>%d</b><span>%s · %s</span></span>'
+            '<li data-date="%s"><a href="%s/%s/"><span class="day"><b>%d</b><span>%s · %s</span></span>'
             '<span class="what"><span class="city">%s</span><span class="venue">%s · %s</span>'
             '<span class="go">%s →</span></span></a></li>'
-            % (ev["date"], ev["slug"], d.day, t["days"][d.weekday()], t["months"][d.month - 1],
-               esc(ev["city"]), show_time(ev["start"], lang), esc(venue), t["more"]))
+            % (ev["date"], "/en" if en else "", ev["slug"], d.day, t["days"][d.weekday()], t["months"][d.month - 1],
+               esc(ev.get("cityEn", ev["city"]) if en else ev["city"]), show_time(ev["start"], lang), esc(venue), t["more"]))
     links = "\n".join('<a href="%s">%s →</a>' % (h, l) for h, l in t["links"])
     return (
         '<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n' % lang
@@ -256,8 +259,8 @@ def build_tour(cfg, lang):
         + '<meta property="og:title" content="%s · Agapic Chants">\n<meta property="og:description" content="%s">\n' % (t["title"], t["desc"])
         + '<meta property="og:url" content="%s">\n<meta property="og:type" content="website">\n' % url
         + part("head.html") + TOUR_CSS + '</head>\n<body>\n<main class="wrap">\n'
-        + '<div style="display:flex;flex-direction:column;gap:12px">\n<div class="top"><a class="kicker" href="/">%s</a><span class="lang">%s</span></div>\n<h1>%s</h1>\n</div>\n'
-        % (t["kicker"], t["other"], t["title"])
+        + '<div style="display:flex;flex-direction:column;gap:12px">\n<div class="top"><a class="kicker" href="%s">%s</a><span class="lang">%s</span></div>\n<h1>%s</h1>\n</div>\n'
+        % ("/de/" if lang == "de" else "/", t["kicker"], t["other"], t["title"])
         + "\n".join("<p>%s</p>" % x for x in t["intro"])
         + '\n<ul class="dates" id="dates">\n%s\n</ul>\n' % "\n".join(rows)
         + '<p id="empty" hidden>%s</p>\n' % t["empty"]
@@ -274,13 +277,16 @@ def update_homepage(cfg):
     with open(path, encoding="utf-8") as f:
         s = f.read()
     a, b = "<!-- NEXT-EVENING -->", "<!-- /NEXT-EVENING -->"
-    t, items = TOUR["en"], []
+    items = []
     for ev in sorted(all_evenings(cfg), key=lambda e: e["date"]):
         d = datetime.strptime(ev["date"], "%Y-%m-%d")
-        items.append([ev["date"], "%s, %s %s %d" % (ev.get("cityEn", ev["city"]), t["days"][d.weekday()], t["months"][d.month - 1], d.day)])
+        en, de = TOUR["en"], TOUR["de"]
+        items.append([ev["date"],
+                      "Next evening: %s, %s %s %d. " % (ev.get("cityEn", ev["city"]), en["days"][d.weekday()], en["months"][d.month - 1], d.day),
+                      "Nächster Singkreis: %s, %s, %d. %s · " % (ev["city"], de["days"][d.weekday()], d.day, de["months"][d.month - 1])])
     block = (a + '\n<p style="margin:-14px 0 0;font-size:18px;line-height:1.5;color:#6f5f4a"><span id="nextEvening"></span><a href="/tour/">Spring tour dates →</a></p>\n'
              + "<script>(function(){var t=%s,n=%s.filter(function(e){return e[0]>=t})[0];" % (TODAY_JS, json.dumps(items, ensure_ascii=False))
-             + "if(n)document.getElementById('nextEvening').textContent='Next evening: '+n[1]+'. ';})();</script>\n" + b)
+             + "if(n)document.getElementById('nextEvening').textContent=n[document.documentElement.lang==='de'?2:1];})();</script>\n" + b)
     i, j = s.index(a), s.index(b) + len(b)
     with open(path, "w", encoding="utf-8") as f:
         f.write(s[:i] + block + s[j:])
@@ -381,6 +387,9 @@ def main():
             f.write(build_tour(cfg, lang))
         print("built", TOUR[lang]["path"])
     update_homepage(cfg)
+    # English and German always go together: rebuild every mirror page.
+    if subprocess.call([sys.executable, os.path.join(TOOLS, "i18n", "mirror.py")]):
+        sys.exit("The German pages are built, but some English text is missing. Add it to tools/i18n/phrases.json and run this again.")
 
 
 if __name__ == "__main__":
