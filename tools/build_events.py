@@ -278,6 +278,59 @@ def update_homepage(cfg):
     i, j = s.index(a), s.index(b) + len(b)
     with open(path, "w", encoding="utf-8") as f:
         f.write(s[:i] + block + s[j:])
+def build_share(ev, cfg):
+    """Unlisted /<slug>/teilen/ page for hosts: image download plus ready-to-paste texts."""
+    slug = ev["slug"]
+    url = "%s/%s/" % (SITE, slug)
+    private = not ev.get("address")
+    where = ("%s, %s" % (ev["venue"], ev["city"])) if private else \
+        "%s, %s, %s %s" % (ev["venue"], ev["address"], ev["postcode"], ev["city"])
+    when = "%s, %s" % (ev["dateText"], ev["timeText"].split(" ·")[0])
+    money = ev.get("money", "")
+    first = ev["intro"][0] if ev.get("intro") else ""
+    msg = "\n".join(x for x in [
+        "🎶 Agapic Chants: %s" % ev["title"],
+        "📅 %s" % when,
+        "📍 %s" % where,
+        "",
+        first,
+        money,
+        "",
+        "👉 Anmeldung und Infos: %s" % url,
+    ] if x is not None)
+    mail = "\n\n".join(x for x in [
+        "Agapic Chants: %s" % ev["title"],
+        "%s\n%s" % (when, where),
+        "\n\n".join(ev.get("intro", [])),
+        money,
+        "Anmeldung und Infos: %s" % url,
+    ] if x)
+    img = "/" + ev["ogImage"]
+    fname = "Agapic-Chants-%s.jpg" % slug
+    box = ('<div class="facts" style="gap:12px">\n<div><strong style="font-weight:500">%s</strong></div>\n'
+           '<textarea id="%s" readonly rows="%d" style="width:100%%;box-sizing:border-box;font:inherit;font-size:16px;'
+           'line-height:1.5;padding:12px;border:1px solid #d9c9b0;border-radius:4px;background:#fffaf2;color:#2b2118;resize:vertical">%s</textarea>\n'
+           '<button class="btn secondary" type="button" onclick="copyText(\'%s\', this)">Text kopieren</button>\n</div>')
+    page = (
+        '<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<meta name="robots" content="noindex">\n'
+        '<title>Zum Teilen: %s · Agapic Chants</title>\n' % esc(ev["title"])
+        + part("head.html") + "</head>\n<body>\n<main class=\"wrap\">\n"
+        + '<div style="display:flex;flex-direction:column;gap:12px">\n<div class="kicker">Zum Weitergeben</div>\n'
+        + '<h1>%s</h1>\n<div class="small">%s</div>\n</div>\n' % (esc(ev["title"]), esc(when))
+        + '<p>Danke, dass du den Abend weitererzählst! Hier sind Bild und Text zum Kopieren, für Telegram, WhatsApp, Signal, E-Mail oder einen Newsletter.</p>\n'
+        + '<img src="%s" alt="%s" style="width:100%%;height:auto;display:block;border-radius:2px">\n' % (esc(img), esc(ev["title"]))
+        + '<div class="btns"><a class="btn primary" href="%s" download="%s">Bild herunterladen</a></div>\n' % (esc(img), esc(fname))
+        + box % ("Für Messenger", "msg", max(msg.count("\n") + 3, len(msg) // 30), esc(msg), "msg") + "\n"
+        + box % ("Für E-Mail oder Newsletter", "mail", max(mail.count("\n") + 3, len(mail) // 30), esc(mail), "mail") + "\n"
+        + '<div class="small">Link zum Abend: <a href="%s">%s</a></div>\n' % (url, url.replace("https://", ""))
+        + "</main>\n<script>\nfunction copyText(id, btn){var t=document.getElementById(id);"
+        "var done=function(){var o=btn.textContent;btn.textContent='Kopiert ✓';setTimeout(function(){btn.textContent=o},1800)};"
+        "if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done()})}"
+        "else{t.select();document.execCommand('copy');done()}}\n</script>\n</body>\n</html>\n"
+    )
+    return page
 
 
 def main():
@@ -290,6 +343,9 @@ def main():
             f.write(page)
         with open(os.path.join(ROOT, ev["slug"] + ".ics"), "w", encoding="utf-8", newline="") as f:
             f.write(ics)
+        os.makedirs(os.path.join(ROOT, ev["slug"], "teilen"), exist_ok=True)
+        with open(os.path.join(ROOT, ev["slug"], "teilen", "index.html"), "w", encoding="utf-8") as f:
+            f.write(build_share(ev, cfg))
         print("built", ev["slug"])
     for lang in TOUR:
         out = os.path.join(ROOT, TOUR[lang]["path"])
