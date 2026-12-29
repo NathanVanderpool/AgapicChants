@@ -73,7 +73,11 @@ def build_ics(ev, place, details):
 def build_page(ev, cfg):
     slug = ev["slug"]
     url = "%s/%s/" % (SITE, slug)
-    place = "%s, %s, %s %s" % (ev["venue"], ev["address"], ev["postcode"], ev["city"])
+    private = not ev.get("address")
+    if private:
+        place = "%s, %s (Adresse nach der Anmeldung)" % (ev["venue"], ev["city"])
+    else:
+        place = "%s, %s, %s %s" % (ev["venue"], ev["address"], ev["postcode"], ev["city"])
     form = cfg["formUrl"] + "?" + urllib.parse.urlencode(
         {"prefill_Abend": ev["abend"], "hide_Abend": "true"}, quote_via=urllib.parse.quote)
     details = "Gemeinsam singen mit Agapic Chants. %s. Infos und Anmeldung: %s" % (ev["timeText"], url)
@@ -86,7 +90,7 @@ def build_page(ev, cfg):
         "location": place,
         "details": details,
     })
-    maps = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(
+    maps = "" if private else "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(
         "%s, %s %s" % (ev["address"], ev["postcode"], ev["city"]))
     extra = " · ".join(x for x in [ev.get("money", ""), ev.get("bring", "")] if x)
     proof = ev.get("proof") or cfg.get("socialProof", "")
@@ -110,6 +114,7 @@ def build_page(ev, cfg):
                 % (esc(ev["kicker"]), esc(ev["title"])))
     facts = ['<div><strong style="font-weight:500">%s</strong></div>' % esc(ev["dateText"]),
              '<div>%s</div>' % esc(ev["timeText"]),
+             ('<div>%s</div>' % esc(place)) if private else
              '<div>%s, %s, %s %s</div>' % (esc(ev["venue"]), esc(ev["address"]), esc(ev["postcode"]), esc(ev["city"]))]
     if extra:
         facts.append('<div style="font-size:18px;color:#6f5f4a;margin-top:4px">%s</div>' % esc(extra))
@@ -134,7 +139,8 @@ def build_page(ev, cfg):
     way = ['<div><strong style="font-weight:500">So findest du hin</strong></div>']
     if ev.get("directions"):
         way.append("<div>%s</div>" % esc(ev["directions"]))
-    way.append('<div><a href="%s" target="_blank" rel="noopener">Route in Google Maps öffnen →</a></div>' % esc(maps))
+    if not private:
+        way.append('<div><a href="%s" target="_blank" rel="noopener">Route in Google Maps öffnen →</a></div>' % esc(maps))
     body.append('<div class="facts" style="font-size:18px">\n%s\n</div>' % "\n".join(way))
     body.append('<div class="small" style="display:flex;flex-direction:column;gap:6px">\n'
                 '<a href="https://chantbook.org" target="_blank" rel="noopener">Mehr Chants im Chantbook →</a>\n'

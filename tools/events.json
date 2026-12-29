@@ -52,6 +52,30 @@
       "ogImage": "images/singkreis-klangraum-2027.jpg"
     },
     {
+      "slug": "karlsruhe",
+      "abend": "Karlsruhe 25.2.2027",
+      "title": "Singkreis mit Nathan & Nora",
+      "kicker": "Agapic Chants · Karlsruhe-Durlach",
+      "date": "2027-02-25",
+      "dateText": "Donnerstag, 25. Februar 2027",
+      "start": "18:30",
+      "end": "21:00",
+      "timeText": "18:30 bis 21:00 Uhr",
+      "venue": "Noras Gartenstudio",
+      "address": "",
+      "postcode": "",
+      "city": "Karlsruhe-Durlach",
+      "money": "Richtwert 10–20 € · auch ohne Geld bist du willkommen",
+      "bring": "",
+      "proof": "Im November haben wir hier schon einmal zusammen gesungen.",
+      "intro": [
+        "Wir singen zusammen: einfache Chants, die man nach ein paar Runden mitsingen kann. Du musst nicht singen können und nichts vorbereiten. Wer mag, bleibt danach noch zum Zusammensein.",
+        "Der Platz im Gartenstudio ist begrenzt. Melde dich bitte an, damit wir wissen, wie viele kommen."
+      ],
+      "directions": "Die genaue Adresse bekommst du, sobald du dich angemeldet hast.",
+      "ogImage": "images/singkreis-karlsruhe-2027.jpg"
+    },
+    {
       "slug": "waldachtal",
       "abend": "Waldachtal 26.2.2027",
       "title": "Singkreis im Freiraum Hochdorf",
