@@ -40,14 +40,18 @@ a.banner:hover{background:#231f1b!important;color:#efe6d6!important}
 <section style="max-width:1180px;margin:0 auto;padding:56px 40px 0;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
 <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:30px">
 <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,4.4vw,60px);line-height:1.12;letter-spacing:-.01em;color:#2f2419;text-wrap:pretty">Come sing with us.</h1>
+<!-- NEXT-EVENING -->
+<p style="margin:-14px 0 0;font-size:18px;line-height:1.5;color:#6f5f4a"><span id="nextEvening"></span><a href="/tour/">Spring tour dates →</a></p>
+<script>(function(){var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date()),n=[["2027-01-30", "Witten, Sat Jan 30"], ["2027-02-24", "Remchingen-Singen, Wed Feb 24"], ["2027-02-25", "Karlsruhe-Durlach, Thu Feb 25"], ["2027-02-26", "Eutingen im Gäu, Fri Feb 26"], ["2027-02-27", "Tübingen, Sat Feb 27"], ["2027-02-28", "Freiburg, Sun Feb 28"], ["2027-03-06", "Merzhausen, near Freiburg, Sat Mar 6"], ["2027-03-07", "Munich-Obermenzing, Sun Mar 7"], ["2027-03-09", "Hohenbrunn, near Munich, Tue Mar 9"], ["2027-03-12", "Sitzenberg-Reidling, near Vienna, Fri Mar 12"]].filter(function(e){return e[0]>=t})[0];if(n)document.getElementById('nextEvening').textContent='Next evening: '+n[1]+'. ';})();</script>
+<!-- /NEXT-EVENING -->
 
-<div style="display:flex;align-items:flex-start;gap:18px;padding:18px 22px;background:#fbf6ec;border:1px solid #e4d7c0;border-radius:2px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px;padding:18px 22px;background:#fbf6ec;border:1px solid #e4d7c0;border-radius:2px">
 <img src="images/art-sanctuary.jpg" alt="" style="width:96px;height:96px;flex:none;object-fit:cover;border-radius:2px;box-shadow:0 2px 5px rgba(47,36,25,.22)">
 <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:none">
 <button onclick="togglePlay()" aria-label="Play or pause" style="width:58px;height:58px;flex:none;border-radius:50%;border:1px solid #a8451f;background:linear-gradient(#e07f55,#cf6038 55%,#ab4a26);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 6px rgba(47,36,25,.32),inset 0 1px 1px rgba(255,255,255,.45);transition:filter .15s ease" class="play"><span id="icoPlay" style="width:0;height:0;border-left:16px solid #fbf6ec;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px"></span><span id="icoPause" style="display:none;gap:5px"><span style="display:block;width:5px;height:18px;background:#fbf6ec;border-radius:1px"></span><span style="display:block;width:5px;height:18px;background:#fbf6ec;border-radius:1px"></span></span></button>
 <button onclick="toggleLyrics()" style="padding:2px 4px;background:none;border:none;font-family:inherit;font-size:15px;color:#cf6038;cursor:pointer"  class="txt"><span id="lyricsLabel">Lyrics</span></button>
 </div>
-<div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+<div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 200px">
 <div style="font-size:19px;color:#3c2f21">Listen to <strong style="font-weight:600">Sanctuary</strong></div>
 <div style="font-size:17px;color:#5c4b38;font-style:italic">with Anne and Jake</div>
 <div style="display:flex;align-items:center;gap:10px;margin-top:2px">
@@ -148,6 +152,7 @@ No escape from the tree of life</div>
 </div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7d6a51">Elsewhere</div>
+<a href="/tour/">Tour dates</a>
 <a href="https://nathanvanderpool.com">Nathan's other work</a>
 <a href="https://interbeing.life">Church of Interbeing</a>
 </div>

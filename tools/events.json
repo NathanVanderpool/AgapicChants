@@ -148,5 +148,36 @@
       "ogImage": "images/singkreis-tuebingen-2027.jpg"
     }
   ],
-  "quote": "„Musik und Gesang sind zentrale Praktiken, um mit mir selbst und den Menschen um mich herum in Kontakt zu treten. Agapic Chants ist mein Versuch, die Tiefe zu teilen, die damit einhergeht, und alle zu ermutigen, sich an die Freude am Singen zu erinnern.“"
+  "quote": "„Musik und Gesang sind zentrale Praktiken, um mit mir selbst und den Menschen um mich herum in Kontakt zu treten. Agapic Chants ist mein Versuch, die Tiefe zu teilen, die damit einhergeht, und alle zu ermutigen, sich an die Freude am Singen zu erinnern.“",
+  "_noteAnnounced": "Confirmed evenings without a page yet. They show on /tour/ and /termine/ without a link. Once an evening gets its page, move it to 'events'. Never put a private address or a host's name here.",
+  "announced": [
+    {
+      "date": "2027-03-06",
+      "city": "Merzhausen bei Freiburg",
+      "cityEn": "Merzhausen, near Freiburg",
+      "text": "Ein paar Chants bei „Liebe tanzen“, Studio Pro Arte",
+      "textEn": "A few chants at “Liebe tanzen,” Studio Pro Arte"
+    },
+    {
+      "date": "2027-03-07",
+      "city": "München-Obermenzing",
+      "cityEn": "Munich-Obermenzing",
+      "text": "Bei Gastgeber:innen zu Hause",
+      "textEn": "In a private home"
+    },
+    {
+      "date": "2027-03-09",
+      "city": "Hohenbrunn bei München",
+      "cityEn": "Hohenbrunn, near Munich",
+      "text": "Bei Gastgeber:innen zu Hause",
+      "textEn": "In a private home"
+    },
+    {
+      "date": "2027-03-12",
+      "city": "Sitzenberg-Reidling bei Wien",
+      "cityEn": "Sitzenberg-Reidling, near Vienna",
+      "text": "Wohnprojekt Hasendorf",
+      "textEn": "Wohnprojekt Hasendorf"
+    }
+  ]
 }

@@ -4,6 +4,9 @@
 Usage: python3 tools/build_events.py
 Writes <slug>/index.html and <slug>.ics in the site root for every event.
 Shared look and behaviour live in tools/partials/ (head, player, scripts).
+Also writes the tour pages (/tour/ in English, /termine/ in German) and the
+"next evening" line on the homepage, between the NEXT-EVENING markers.
+Evenings disappear from those lists by themselves the day after they happen.
 """
 import html
 import json
@@ -143,6 +146,7 @@ def build_page(ev, cfg):
         way.append('<div><a href="%s" target="_blank" rel="noopener">Route in Google Maps öffnen →</a></div>' % esc(maps))
     body.append('<div class="facts" style="font-size:18px">\n%s\n</div>' % "\n".join(way))
     body.append('<div class="small" style="display:flex;flex-direction:column;gap:6px">\n'
+                '<a href="/termine/">Alle Termine der Tour →</a>\n'
                 '<a href="https://chantbook.org" target="_blank" rel="noopener">Mehr Chants im Chantbook →</a>\n'
                 '<a href="/">Mehr über Agapic Chants →</a>\n</div>')
     body.append("</main>")
@@ -150,6 +154,130 @@ def build_page(ev, cfg):
     scripts = part("scripts.html").replace("{{slug}}", slug)
     page = head + "\n\n".join(body) + scripts + "</body>\n</html>\n"
     return page, build_ics(ev, place, details)
+
+
+TOUR = {
+    "en": {
+        "path": "tour", "other": '<a href="/termine/" lang="de" hreflang="de">Deutsch</a>',
+        "title": "Spring Tour 2027", "kicker": "Agapic Chants",
+        "desc": "Evenings of singing together with Nathan Vanderpool, January to March 2027. All dates and sign-up links.",
+        "intro": ["We sing together: simple chants you can join in on after a few rounds. You don't have to be able to sing, and there's nothing to prepare. If you like, stay afterwards and spend some time together."],
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        "private": "address after you sign up", "more": "Details and sign-up",
+        "note": "The sign-up pages are in German. If you need a hand, <a href=\"https://wa.me/4917654622093\">write to me on WhatsApp</a>.",
+        "empty": "There are no evenings on the calendar right now.",
+        "soon": "Details to follow",
+        "next": "More evenings in March are still being planned. I'll add them here as soon as they're set.",
+        "close": "Nothing near you?",
+        "links": [("/host-a-chant.html", "Host an evening"), ("https://airtable.com/appIhsyHzVsNDtbJG/pagSePJRCTdVUx2Lr/form", "Get new dates by email"), ("https://chantbook.org", "Learn the chants in the Chantbook"), ("/", "More about Agapic Chants")],
+    },
+    "de": {
+        "path": "termine", "other": '<a href="/tour/" lang="en" hreflang="en">English</a>',
+        "title": "Frühlingstour 2027", "kicker": "Agapic Chants",
+        "desc": "Singkreise mit Nathan Vanderpool, Januar bis März 2027. Alle Termine und Anmeldung.",
+        "intro": ["Wir singen zusammen: einfache Chants, die man nach ein paar Runden mitsingen kann. Du musst nicht singen können und nichts vorbereiten. Wer mag, bleibt danach noch zum Zusammensein."],
+        "days": ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+        "months": ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."],
+        "private": "Adresse nach der Anmeldung", "more": "Infos und Anmeldung", "note": "",
+        "empty": "Gerade stehen keine Abende fest.",
+        "soon": "Details folgen",
+        "next": "Weitere Abende im März sind noch in Planung. Sie kommen hier dazu, sobald sie feststehen.",
+        "close": "Nichts in deiner Nähe?",
+        "links": [("/host-a-chant.html", "Einen Abend ausrichten"), ("https://airtable.com/appIhsyHzVsNDtbJG/pagSePJRCTdVUx2Lr/form", "Neue Termine per E-Mail bekommen"), ("https://chantbook.org", "Die Chants im Chantbook lernen"), ("/", "Mehr über Agapic Chants")],
+    },
+}
+
+TOUR_CSS = """<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.top .lang{font-size:16px}
+.dates{list-style:none;margin:0;padding:0;border-bottom:1px solid #d8c6a6}
+.dates a,.dates .row{display:flex;align-items:center;gap:22px;padding:16px 0;border-top:1px solid #d8c6a6;color:inherit}
+.dates a:hover,.dates a:focus-visible{background:#fbf6ec}
+.day{width:84px;flex:none;display:flex;flex-direction:column;line-height:1.05}
+.day b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:38px;color:#2f2419;font-variant-numeric:lining-nums}
+.day span{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#7d6a51}
+.what{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.city{font-size:22px;color:#2f2419;line-height:1.25}
+.venue{font-size:17px;color:#6f5f4a;font-style:italic;line-height:1.35}
+.go{font-size:16px;color:#b04c35;margin-top:4px}
+.soon{font-size:16px;color:#6f5f4a;margin-top:4px}
+.links{display:flex;flex-direction:column;gap:8px;font-size:18px}
+h2{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;line-height:1.2}
+</style>
+"""
+
+# Hides evenings from the day after they happen (Berlin time).
+TODAY_JS = "new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date())"
+
+
+def show_time(start, lang):
+    if lang == "de":
+        return start + " Uhr"
+    h, m = map(int, start.split(":"))
+    return "%d:%02d %s" % (h % 12 or 12, m, "pm" if h >= 12 else "am")
+
+
+def build_tour(cfg, lang):
+    t = TOUR[lang]
+    url = "%s/%s/" % (SITE, t["path"])
+    rows = []
+    for ev in sorted(cfg["events"] + cfg.get("announced", []), key=lambda e: e["date"]):
+        d = datetime.strptime(ev["date"], "%Y-%m-%d")
+        if "slug" not in ev:
+            en = lang == "en"
+            rows.append(
+                '<li data-date="%s"><div class="row"><span class="day"><b>%d</b><span>%s · %s</span></span>'
+                '<span class="what"><span class="city">%s</span><span class="venue">%s</span>'
+                '<span class="soon">%s</span></span></div></li>'
+                % (ev["date"], d.day, t["days"][d.weekday()], t["months"][d.month - 1],
+                   esc(ev["cityEn"] if en else ev["city"]), esc(ev["textEn"] if en else ev["text"]), t["soon"]))
+            continue
+        venue = ev["venue"] + ("" if ev.get("address") else ", " + t["private"])
+        rows.append(
+            '<li data-date="%s"><a href="/%s/"><span class="day"><b>%d</b><span>%s · %s</span></span>'
+            '<span class="what"><span class="city">%s</span><span class="venue">%s · %s</span>'
+            '<span class="go">%s →</span></span></a></li>'
+            % (ev["date"], ev["slug"], d.day, t["days"][d.weekday()], t["months"][d.month - 1],
+               esc(ev["city"]), show_time(ev["start"], lang), esc(venue), t["more"]))
+    links = "\n".join('<a href="%s">%s →</a>' % (h, l) for h, l in t["links"])
+    return (
+        '<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n' % lang
+        + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        + '<title>%s · Agapic Chants</title>\n<meta name="description" content="%s">\n' % (t["title"], t["desc"])
+        + '<link rel="canonical" href="%s">\n' % url
+        + '<link rel="alternate" hreflang="en" href="%s/tour/">\n<link rel="alternate" hreflang="de" href="%s/termine/">\n' % (SITE, SITE)
+        + '<meta property="og:title" content="%s · Agapic Chants">\n<meta property="og:description" content="%s">\n' % (t["title"], t["desc"])
+        + '<meta property="og:url" content="%s">\n<meta property="og:type" content="website">\n' % url
+        + part("head.html") + TOUR_CSS + '</head>\n<body>\n<main class="wrap">\n'
+        + '<div style="display:flex;flex-direction:column;gap:12px">\n<div class="top"><a class="kicker" href="/">%s</a><span class="lang">%s</span></div>\n<h1>%s</h1>\n</div>\n'
+        % (t["kicker"], t["other"], t["title"])
+        + "\n".join("<p>%s</p>" % x for x in t["intro"])
+        + '\n<ul class="dates" id="dates">\n%s\n</ul>\n' % "\n".join(rows)
+        + '<p id="empty" hidden>%s</p>\n' % t["empty"]
+        + '<p>%s</p>\n' % t["next"]
+        + ('<p style="font-size:17px;color:#6f5f4a">%s</p>\n' % t["note"] if t["note"] else "")
+        + '<div class="links">\n<h2>%s</h2>\n%s\n</div>\n</main>\n' % (t["close"], links)
+        + "<script>\n(function(){var today=%s,left=0;\n" % TODAY_JS
+        + "document.querySelectorAll('#dates li').forEach(function(li){if(li.dataset.date<today)li.remove();else left++;});\n"
+        + "if(!left){document.getElementById('dates').remove();document.getElementById('empty').hidden=false;}})();\n</script>\n</body>\n</html>\n")
+
+
+def update_homepage(cfg):
+    path = os.path.join(ROOT, "index.html")
+    with open(path, encoding="utf-8") as f:
+        s = f.read()
+    a, b = "<!-- NEXT-EVENING -->", "<!-- /NEXT-EVENING -->"
+    t, items = TOUR["en"], []
+    for ev in sorted(cfg["events"] + cfg.get("announced", []), key=lambda e: e["date"]):
+        d = datetime.strptime(ev["date"], "%Y-%m-%d")
+        items.append([ev["date"], "%s, %s %s %d" % (ev.get("cityEn", ev["city"]), t["days"][d.weekday()], t["months"][d.month - 1], d.day)])
+    block = (a + '\n<p style="margin:-14px 0 0;font-size:18px;line-height:1.5;color:#6f5f4a"><span id="nextEvening"></span><a href="/tour/">Spring tour dates →</a></p>\n'
+             + "<script>(function(){var t=%s,n=%s.filter(function(e){return e[0]>=t})[0];" % (TODAY_JS, json.dumps(items, ensure_ascii=False))
+             + "if(n)document.getElementById('nextEvening').textContent='Next evening: '+n[1]+'. ';})();</script>\n" + b)
+    i, j = s.index(a), s.index(b) + len(b)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(s[:i] + block + s[j:])
 
 
 def main():
@@ -163,6 +291,13 @@ def main():
         with open(os.path.join(ROOT, ev["slug"] + ".ics"), "w", encoding="utf-8", newline="") as f:
             f.write(ics)
         print("built", ev["slug"])
+    for lang in TOUR:
+        out = os.path.join(ROOT, TOUR[lang]["path"])
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+            f.write(build_tour(cfg, lang))
+        print("built", TOUR[lang]["path"])
+    update_homepage(cfg)
 
 
 if __name__ == "__main__":
