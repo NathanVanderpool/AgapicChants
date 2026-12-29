@@ -211,6 +211,12 @@ h2{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28p
 TODAY_JS = "new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date())"
 
 
+def all_evenings(cfg):
+    """Evenings with a page, plus announced ones whose date has no page yet."""
+    taken = {ev["date"] for ev in cfg["events"]}
+    return cfg["events"] + [ev for ev in cfg.get("announced", []) if ev["date"] not in taken]
+
+
 def show_time(start, lang):
     if lang == "de":
         return start + " Uhr"
@@ -222,7 +228,7 @@ def build_tour(cfg, lang):
     t = TOUR[lang]
     url = "%s/%s/" % (SITE, t["path"])
     rows = []
-    for ev in sorted(cfg["events"] + cfg.get("announced", []), key=lambda e: e["date"]):
+    for ev in sorted(all_evenings(cfg), key=lambda e: e["date"]):
         d = datetime.strptime(ev["date"], "%Y-%m-%d")
         if "slug" not in ev:
             en = lang == "en"
@@ -269,7 +275,7 @@ def update_homepage(cfg):
         s = f.read()
     a, b = "<!-- NEXT-EVENING -->", "<!-- /NEXT-EVENING -->"
     t, items = TOUR["en"], []
-    for ev in sorted(cfg["events"] + cfg.get("announced", []), key=lambda e: e["date"]):
+    for ev in sorted(all_evenings(cfg), key=lambda e: e["date"]):
         d = datetime.strptime(ev["date"], "%Y-%m-%d")
         items.append([ev["date"], "%s, %s %s %d" % (ev.get("cityEn", ev["city"]), t["days"][d.weekday()], t["months"][d.month - 1], d.day)])
     block = (a + '\n<p style="margin:-14px 0 0;font-size:18px;line-height:1.5;color:#6f5f4a"><span id="nextEvening"></span><a href="/tour/">Spring tour dates →</a></p>\n'
