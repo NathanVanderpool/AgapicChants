@@ -288,23 +288,44 @@ def build_share(ev, cfg):
     when = "%s, %s" % (ev["dateText"], ev["timeText"].split(" ·")[0])
     money = ev.get("money", "")
     first = ev["intro"][0] if ev.get("intro") else ""
-    msg = "\n".join(x for x in [
-        "🎶 Agapic Chants: %s" % ev["title"],
-        "📅 %s" % when,
-        "📍 %s" % where,
+    time_only = ev["timeText"].split(" ·")[0]
+    where_line = where + (" (Adresse nach der Anmeldung)" if private else "")
+    singen = ("Wir singen zwei Stunden zusammen: einfache Chants, die man nach ein paar Runden mitsingen kann. "
+              "Du musst nicht singen können und nichts vorbereiten. Wer mag, bleibt danach noch zum Zusammensein.")
+    bring = "Bring gern Freundinnen und Freunde mit. Lass uns gemeinsam Musik machen und unsere Herzen weit aufmachen"
+    platz = "Der Platz ist begrenzt, bitte melde dich vorher an." if private else ""
+    msg = "\n".join([
+        "🎶 Save the Date: Agapic Chants %s" % ev["title"],
         "",
-        first,
-        money,
+        "📅 %s" % ev["dateText"],
+        "🕔 %s" % time_only,
+        "📍 %s" % where_line,
         "",
-        "👉 Anmeldung und Infos: %s" % url,
-    ] if x is not None)
-    mail = "\n\n".join(x for x in [
-        "Agapic Chants: %s" % ev["title"],
-        "%s\n%s" % (when, where),
-        "\n\n".join(ev.get("intro", [])),
-        money,
-        "Anmeldung und Infos: %s" % url,
-    ] if x)
+        singen,
+        "",
+        bring + " ❤️",
+    ] + (["", platz] if platz else []) + [
+        "",
+        "🗓️ Anmelden, in den Kalender eintragen und reinhören: %s" % url,
+        "",
+        "👉 Gern weiterleiten!",
+    ])
+    mail = "\n".join([
+        "Save the Date: Agapic Chants %s" % ev["title"],
+        "",
+        ev["dateText"],
+        time_only,
+        where_line,
+        "",
+        singen,
+        "",
+        bring + ".",
+    ] + (["", platz] if platz else []) + [
+        "",
+        "Anmelden, in den Kalender eintragen und reinhören: %s" % url,
+        "",
+        "Gern weiterleiten!",
+    ])
     img = "/" + ev["ogImage"]
     fname = "Agapic-Chants-%s.jpg" % slug
     box = ('<div class="facts" style="gap:12px">\n<div><strong style="font-weight:500">%s</strong></div>\n'
